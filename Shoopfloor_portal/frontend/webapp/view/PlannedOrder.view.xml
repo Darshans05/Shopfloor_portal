@@ -1,0 +1,89 @@
+<mvc:View
+    controllerName="com.shopfloor.maintenance.controller.PlannedOrder"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:f="sap.f"
+    xmlns:fb="sap.ui.comp.filterbar"
+    displayBlock="true">
+    <f:DynamicPage headerExpanded="true">
+        <f:title>
+            <f:DynamicPageTitle>
+                <f:heading>
+                    <Title text="Planned Orders" />
+                </f:heading>
+                <f:navigationActions>
+                    <Button icon="sap-icon://nav-back" press=".onNavBack" />
+                </f:navigationActions>
+            </f:DynamicPageTitle>
+        </f:title>
+        <f:header>
+            <f:DynamicPageHeader pinnable="true">
+                <fb:FilterBar id="filterBar" search=".onSearch" useToolbar="false">
+                    <fb:filterGroupItems>
+                        <fb:FilterGroupItem groupName="G1" name="Month" label="Month" visibleInFilterBar="true">
+                            <fb:control>
+                                <ComboBox id="monthSelect" selectedKey="{filterModel>/month}">
+                                    <core:Item xmlns:core="sap.ui.core" key="01" text="January" />
+                                    <core:Item xmlns:core="sap.ui.core" key="02" text="February" />
+                                    <core:Item xmlns:core="sap.ui.core" key="03" text="March" />
+                                    <core:Item xmlns:core="sap.ui.core" key="04" text="April" />
+                                    <core:Item xmlns:core="sap.ui.core" key="05" text="May" />
+                                    <core:Item xmlns:core="sap.ui.core" key="06" text="June" />
+                                    <core:Item xmlns:core="sap.ui.core" key="07" text="July" />
+                                    <core:Item xmlns:core="sap.ui.core" key="08" text="August" />
+                                    <core:Item xmlns:core="sap.ui.core" key="09" text="September" />
+                                    <core:Item xmlns:core="sap.ui.core" key="10" text="October" />
+                                    <core:Item xmlns:core="sap.ui.core" key="11" text="November" />
+                                    <core:Item xmlns:core="sap.ui.core" key="12" text="December" />
+                                </ComboBox>
+                            </fb:control>
+                        </fb:FilterGroupItem>
+                        <fb:FilterGroupItem groupName="G1" name="Year" label="Year" visibleInFilterBar="true">
+                            <fb:control>
+                                <ComboBox id="yearSelect" selectedKey="{filterModel>/year}">
+                                    <core:Item xmlns:core="sap.ui.core" key="2025" text="2025" />
+                                    <core:Item xmlns:core="sap.ui.core" key="2026" text="2026" />
+                                    <core:Item xmlns:core="sap.ui.core" key="2027" text="2027" />
+                                </ComboBox>
+                            </fb:control>
+                        </fb:FilterGroupItem>
+                    </fb:filterGroupItems>
+                </fb:FilterBar>
+            </f:DynamicPageHeader>
+        </f:header>
+        <f:content>
+            <Table id="plannedOrderTable" items="{/}" growing="true" growingThreshold="20"
+                noDataText="No planned orders found. Please search with Month and Year."
+                busyIndicatorDelay="0">
+                <columns>
+                    <Column><Text text="Planned Order Number" /></Column>
+                    <Column><Text text="Material" /></Column>
+                    <Column><Text text="Quantity" /></Column>
+                    <Column><Text text="Start Date" /></Column>
+                    <Column><Text text="End Date" /></Column>
+                    <Column><Text text="MRP Controller" /></Column>
+                    <Column><Text text="Unit" /></Column>
+                </columns>
+                <items>
+                    <ColumnListItem>
+                        <cells>
+                            <Text text="{Plnum}" />
+                            <Text text="{Matnr}" />
+                            <Text text="{Gsmng}" />
+                            <Text text="{
+                                path: 'Psttr',
+                                formatter: '.formatDate'
+                            }" />
+                            <Text text="{
+                                path: 'Pedtr',
+                                formatter: '.formatDate'
+                            }" />
+                            <Text text="{Dispo}" />
+                            <Text text="{Meins}" />
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </f:content>
+    </f:DynamicPage>
+</mvc:View>

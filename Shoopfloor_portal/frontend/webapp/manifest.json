@@ -1,0 +1,145 @@
+{
+    "_version": "1.49.0",
+    "sap.app": {
+        "id": "com.shopfloor.maintenance",
+        "type": "application",
+        "i18n": "i18n/i18n.properties",
+        "applicationVersion": {
+            "version": "1.0.0"
+        },
+        "title": "Shopfloor Maintenance Portal",
+        "description": "SAP Shopfloor Maintenance Portal"
+    },
+    "sap.ui": {
+        "technology": "UI5",
+        "icons": {
+            "icon": "",
+            "favIcon": "",
+            "phone": "",
+            "phone@2": "",
+            "tablet": "",
+            "tablet@2": ""
+        },
+        "deviceTypes": {
+            "desktop": true,
+            "tablet": true,
+            "phone": true
+        }
+    },
+    "sap.ui5": {
+        "flexEnabled": true,
+        "dependencies": {
+            "minUI5Version": "1.108.0",
+            "libs": {
+                "sap.m": {},
+                "sap.ui.core": {},
+                "sap.f": {},
+                "sap.suite.ui.generic.template": {},
+                "sap.ui.comp": {},
+                "sap.ui.generic.app": {},
+                "sap.ui.table": {},
+                "sap.ushell": {}
+            }
+        },
+        "contentDensities": {
+            "compact": true,
+            "cozy": true
+        },
+        "models": {
+            "i18n": {
+                "type": "sap.ui.model.resource.ResourceModel",
+                "settings": {
+                    "bundleName": "com.shopfloor.maintenance.i18n.i18n"
+                }
+            },
+            "": {
+                "type": "sap.ui.model.json.JSONModel",
+                "settings": {}
+            }
+        },
+        "resources": {
+            "css": [
+                {
+                    "uri": "css/style.css"
+                }
+            ]
+        },
+        "routing": {
+            "config": {
+                "routerClass": "sap.m.routing.Router",
+                "viewType": "XML",
+                "async": true,
+                "viewPath": "com.shopfloor.maintenance.view",
+                "controlAggregation": "pages",
+                "controlId": "app",
+                "clearControlAggregation": false
+            },
+            "routes": [
+                {
+                    "name": "RouteLogin",
+                    "pattern": "",
+                    "target": [
+                        "TargetLogin"
+                    ]
+                },
+                {
+                    "name": "RouteDashboard",
+                    "pattern": "dashboard",
+                    "target": [
+                        "TargetDashboard"
+                    ]
+                },
+                {
+                    "name": "RoutePlannedOrder",
+                    "pattern": "planned-order",
+                    "target": [
+                        "TargetPlannedOrder"
+                    ]
+                },
+                {
+                    "name": "RouteProductionOrder",
+                    "pattern": "production-order",
+                    "target": [
+                        "TargetProductionOrder"
+                    ]
+                }
+            ],
+            "targets": {
+                "TargetLogin": {
+                    "viewType": "XML",
+                    "transition": "slide",
+                    "clearControlAggregation": false,
+                    "viewId": "Login",
+                    "viewName": "Login"
+                },
+                "TargetDashboard": {
+                    "viewType": "XML",
+                    "transition": "slide",
+                    "clearControlAggregation": false,
+                    "viewId": "Dashboard",
+                    "viewName": "Dashboard"
+                },
+                "TargetPlannedOrder": {
+                    "viewType": "XML",
+                    "transition": "slide",
+                    "clearControlAggregation": false,
+                    "viewId": "PlannedOrder",
+                    "viewName": "PlannedOrder"
+                },
+                "TargetProductionOrder": {
+                    "viewType": "XML",
+                    "transition": "slide",
+                    "clearControlAggregation": false,
+                    "viewId": "ProductionOrder",
+                    "viewName": "ProductionOrder"
+                }
+            }
+        },
+        "rootView": {
+            "viewName": "com.shopfloor.maintenance.view.App",
+            "type": "XML",
+            "async": true,
+            "id": "App"
+        }
+    }
+}

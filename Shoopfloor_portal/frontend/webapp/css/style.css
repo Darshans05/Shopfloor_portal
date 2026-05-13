@@ -1,0 +1,187 @@
+/* Global Variables */
+:root {
+    --bg-gradient: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    --card-bg: rgba(255, 255, 255, 0.85);
+    --card-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+    --card-border: 1px solid rgba(255, 255, 255, 0.5);
+    --primary-font: 'Inter', sans-serif;
+}
+
+/* Base Body Styling */
+.sapUiBody {
+    background: var(--bg-gradient) !important;
+    background-attachment: fixed !important;
+    font-family: var(--primary-font) !important;
+}
+
+/* Force Font Override on SAP UI5 Elements */
+.sapMText, .sapMTitle, .sapMLabel, .sapMBtnContent, .sapMInputBaseInner, .sapMListTblCell {
+    font-family: var(--primary-font) !important;
+}
+
+/* Dynamic Page - Glassmorphism Effect */
+.sapFDynamicPage {
+    height: 100%;
+    background: transparent !important;
+}
+.sapFDynamicPageTitle, .sapFDynamicPageHeader, .sapFDynamicPageContentWrapper {
+    background: var(--card-bg) !important;
+    backdrop-filter: blur(10px) !important;
+    -webkit-backdrop-filter: blur(10px) !important;
+    box-shadow: var(--card-shadow) !important;
+    border-bottom: var(--card-border) !important;
+}
+.sapFDynamicPageContentWrapper {
+    border-radius: 0 0 16px 16px;
+    margin: 0 16px 16px 16px;
+}
+.sapFDynamicPageTitle {
+    border-radius: 16px 16px 0 0;
+    margin: 16px 16px 0 16px;
+}
+
+/* Generic Tiles (Dashboard) */
+.sapMGenericTile {
+    background: var(--card-bg) !important;
+    backdrop-filter: blur(8px) !important;
+    border-radius: 16px !important;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.05) !important;
+    border: 1px solid rgba(255,255,255,0.8) !important;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1) !important;
+}
+.sapMGenericTile:hover {
+    transform: translateY(-5px) scale(1.02) !important;
+    box-shadow: 0 12px 24px rgba(0,0,0,0.1) !important;
+    cursor: pointer;
+}
+
+/* Tables */
+.sapMListTbl {
+    background: transparent !important;
+}
+.sapMListTblRow {
+    background: var(--card-bg) !important;
+    transition: all 0.2s ease-in-out;
+}
+.sapMListTblRow:hover {
+    background: rgba(255, 255, 255, 1) !important;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    transform: scale(1.001);
+}
+.sapMListTblHeader {
+    background: rgba(240, 244, 248, 0.9) !important;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+}
+.sapMListTblCell {
+    padding: 12px 8px !important;
+    border-bottom: 1px solid rgba(0,0,0,0.05) !important;
+}
+
+/* Form inputs & comboboxes */
+.sapMInputBaseInner {
+    border-radius: 8px !important;
+    border: 1px solid #d9d9d9 !important;
+    transition: border-color 0.2s;
+}
+.sapMInputBaseInner:focus {
+    border-color: #0070f2 !important;
+    box-shadow: 0 0 0 2px rgba(0, 112, 242, 0.2) !important;
+}
+
+/* Buttons */
+.sapMBtnInner {
+    border-radius: 8px !important;
+    transition: all 0.2s ease;
+}
+.sapMBtnEmphasized .sapMBtnInner {
+    background-color: #0064d9 !important;
+    border-color: #0064d9 !important;
+    box-shadow: 0 4px 12px rgba(0, 100, 217, 0.3) !important;
+}
+.sapMBtnEmphasized:hover .sapMBtnInner {
+    background-color: #0050ad !important;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(0, 100, 217, 0.4) !important;
+}
+
+/* ========================================================= */
+/* Login Page Specific Styles                                */
+/* ========================================================= */
+.loginPageWrapper {
+    background-image: linear-gradient(rgba(0, 15, 40, 0.6), rgba(0, 15, 40, 0.7)), url('../images/login_bg.png') !important;
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+}
+
+.loginCard {
+    background: #ffffff !important;
+    border-radius: 12px;
+    padding: 40px 48px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    width: 420px;
+    max-width: 90%;
+    text-align: center;
+}
+
+.loginMainTitle span {
+    font-size: 1.25rem !important;
+    font-weight: 600 !important;
+    color: #333333 !important;
+}
+
+.loginSubTitle {
+    font-size: 0.85rem !important;
+    color: #666666 !important;
+}
+
+.loginFormContainer {
+    text-align: left;
+    width: 100%;
+}
+
+.loginLabel {
+    font-size: 0.85rem !important;
+    font-weight: 600 !important;
+    color: #444444 !important;
+    margin-bottom: 4px;
+}
+
+/* Required red asterisk styling override */
+.loginLabel.sapMLabelRequired:before {
+    color: #d32f2f !important;
+}
+
+.loginInput .sapMInputBaseInner {
+    height: 40px !important;
+    border-radius: 4px !important;
+    border: 1px solid #cccccc !important;
+    font-size: 0.9rem !important;
+}
+
+.loginInput .sapMInputBaseInner::placeholder {
+    color: #999999 !important;
+    font-style: italic;
+}
+
+.loginBtn .sapMBtnInner {
+    height: 44px !important;
+    background-color: #0064d9 !important;
+    border: none !important;
+    border-radius: 6px !important;
+    color: #ffffff !important;
+    font-size: 1rem !important;
+    font-weight: 600 !important;
+}
+
+.loginBtn:hover .sapMBtnInner {
+    background-color: #0050ad !important;
+    box-shadow: 0 4px 12px rgba(0, 100, 217, 0.4) !important;
+}
+
+.loginFooterText {
+    font-size: 0.75rem !important;
+    color: #999999 !important;
+}

@@ -1,0 +1,40 @@
+<mvc:View
+    controllerName="com.shopfloor.maintenance.controller.Dashboard"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:f="sap.f"
+    displayBlock="true">
+    <f:DynamicPage id="dynamicPageId" headerExpanded="true" toggleHeaderOnTitleClick="true">
+        <f:title>
+            <f:DynamicPageTitle>
+                <f:heading>
+                    <Title text="Shopfloor Dashboard" />
+                </f:heading>
+                <f:actions>
+                    <Button text="Logout" type="Transparent" press=".onLogoutPress" />
+                </f:actions>
+            </f:DynamicPageTitle>
+        </f:title>
+        <f:content>
+            <VBox alignItems="Center" justifyContent="Center" class="sapUiLargeMarginTop">
+                <Title text="Welcome to the Shopfloor Portal" level="H2" titleStyle="H2" class="sapUiMediumMarginBottom" />
+                <HBox wrap="Wrap" justifyContent="Center" class="sapUiSmallMargin">
+                    <GenericTile class="sapUiMediumMargin" header="Planned Orders" subheader="View &amp; Manage" press=".onNavToPlannedOrder" size="Auto">
+                        <tileContent>
+                            <TileContent>
+                                <NumericContent value="..." icon="sap-icon://calendar" />
+                            </TileContent>
+                        </tileContent>
+                    </GenericTile>
+                    <GenericTile class="sapUiMediumMargin" header="Production Orders" subheader="View &amp; Manage" press=".onNavToProductionOrder" size="Auto">
+                        <tileContent>
+                            <TileContent>
+                                <NumericContent value="..." icon="sap-icon://factory" />
+                            </TileContent>
+                        </tileContent>
+                    </GenericTile>
+                </HBox>
+            </VBox>
+        </f:content>
+    </f:DynamicPage>
+</mvc:View>

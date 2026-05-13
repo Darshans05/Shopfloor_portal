@@ -1,0 +1,30 @@
+<mvc:View
+    controllerName="com.shopfloor.maintenance.controller.Login"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    displayBlock="true">
+    <App>
+        <Page showHeader="false" class="loginPageWrapper">
+            <VBox alignItems="Center" justifyContent="Center" class="loginContainerWrapper" height="100%">
+                <VBox class="loginCard" alignItems="Center">
+                    <core:Icon src="sap-icon://factory" size="2.5rem" class="loginIcon" color="#0064d9" />
+                    <Title text="Shop Floor UI" level="H2" class="loginMainTitle sapUiTinyMarginTop" />
+                    <Text text="Production &amp; Planning Management System" class="loginSubTitle sapUiMediumMarginBottom" />
+
+                    <VBox width="100%" class="loginFormContainer">
+                        <Label text="Employee ID" required="true" class="loginLabel" />
+                        <Input id="usernameInput" value="{/username}" placeholder="Enter your Employee ID" class="loginInput sapUiSmallMarginBottom" />
+                        
+                        <Label text="Password" required="true" class="loginLabel" />
+                        <Input id="passwordInput" value="{/password}" type="Password" placeholder="Enter your Password" class="loginInput sapUiMediumMarginBottom" />
+                        
+                        <Button text="Sign In" icon="sap-icon://log" press=".onLoginPress" class="loginBtn" width="100%" />
+                    </VBox>
+                    
+                    <Text text="For access issues, contact your system administrator." class="loginFooterText sapUiLargeMarginTop" />
+                </VBox>
+            </VBox>
+        </Page>
+    </App>
+</mvc:View>
